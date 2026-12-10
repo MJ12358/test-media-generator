@@ -5,7 +5,7 @@ publish_to: none # Remove this line if you wish to publish to pub.dev
 repository: https://github.com/MJ12358/test-media-generator
 
 environment:
-  sdk: ^3.12.0
+  sdk: ^3.13.5
 
 # Add regular dependencies here.
 dependencies:
