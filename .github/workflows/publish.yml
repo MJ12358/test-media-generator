@@ -22,9 +22,6 @@ jobs:
 
   build:
     needs: setup
-    permissions:
-      contents: write # Required to update releases
-      id-token: write # Required for authentication using OIDC
 
     strategy:
       matrix:
@@ -74,10 +71,6 @@ jobs:
 
   release:
     needs: [setup, build]
-    permissions:
-      contents: write
-      id-token: write
-
     runs-on: ubuntu-latest
 
     steps:
@@ -102,7 +95,7 @@ jobs:
         with:
           allowUpdates: true
           replacesArtifacts: false
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.PAT }}
           tag: v${{ needs.setup.outputs.version }}
           commit: ${{ github.sha }}
           body: ${{ steps.release_notes.outputs.body }}
